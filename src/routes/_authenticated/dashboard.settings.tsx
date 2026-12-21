@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Field } from "@/components/site/bits";
 import { errorMessage, initials } from "@/lib/format";
 import { avatarUrl } from "@/lib/listing-data";
+import { memberSigner } from "@/lib/photo-signer";
 import type { Enums } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/_authenticated/dashboard/settings")({ component: Settings });
@@ -49,7 +50,7 @@ function Settings() {
         priv: priv.data,
         business: business.data,
         registration: registration.data ?? "",
-        avatar: await avatarUrl(supabase, profile.data?.avatar_path ?? null),
+        avatar: await avatarUrl(memberSigner, profile.data?.avatar_path ?? null),
       };
     },
   });
@@ -134,7 +135,13 @@ function Settings() {
     void run(async () => {
       const upload = await supabase.storage.from("avatars").upload(path, file, { contentType: file.type });
       if (upload.error) return { error: upload.error };
-      return supabase.from("profiles").update({ avatar_path: path }).eq("id", userId);
+      const saved = await supabase.from("profiles").update({ avatar_path: path }).eq("id", userId);
+      if (saved.error) return saved;
+      // A replaced picture is deleted, not just unlinked, so it cannot be opened again.
+      const { data: files } = await supabase.storage.from("avatars").list(userId, { limit: 100 });
+      const stale = (files ?? []).map((entry) => `${userId}/${entry.name}`).filter((name) => name !== path);
+      if (stale.length > 0) await supabase.storage.from("avatars").remove(stale);
+      return saved;
     }, "Profile picture updated.");
   };
 

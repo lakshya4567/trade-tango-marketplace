@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { CONDITIONS } from "./format";
+import { signReadablePhotos } from "./photos.server";
 import { LISTING_SELECT, PAGE_SIZE, avatarUrl, resolveImages, type ListingFilters } from "./listing-data";
 
 /** Signed-out reads only: everything it returns is already public under the access rules. */
@@ -19,14 +20,6 @@ function publicClient() {
       },
     },
   });
-}
-
-/** Photo links must point at the address the browser can reach, not the server-side one. */
-function browserUrl(url: string): string {
-  const server = process.env["SUPABASE_URL"]?.replace(/\/+$/, "");
-  const browser = String(import.meta.env["VITE_SUPABASE_URL"] ?? "").replace(/\/+$/, "");
-  if (server && browser && server !== browser && url.startsWith(server)) return browser + url.slice(server.length);
-  return url;
 }
 
 export async function fetchCategories() {
@@ -82,7 +75,7 @@ export async function fetchListings(filters: ListingFilters) {
   const page = Math.max(1, filters.page ?? 1);
   const { data, error, count } = await query.order("id").range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
   if (error) throw new Error(error.message);
-  const items = await resolveImages(client, data, browserUrl);
+  const items = await resolveImages(signReadablePhotos, data);
   return { items, total: count ?? items.length, pageSize: PAGE_SIZE };
 }
 
@@ -91,7 +84,7 @@ export async function fetchListingDetail(id: string) {
   const { data: row, error } = await client.from("listings").select(LISTING_SELECT).eq("id", id).maybeSingle();
   if (error) throw new Error(error.message);
   if (!row) return null;
-  const [listing] = await resolveImages(client, [row], browserUrl);
+  const [listing] = await resolveImages(signReadablePhotos, [row]);
   if (!listing) return null;
 
   const categoryIds = [listing.category_id, listing.subcategory_id].flatMap((value) => (value ? [value] : []));
@@ -165,7 +158,7 @@ export async function fetchPublicProfile(id: string) {
       .gt("expires_at", new Date().toISOString())
       .order("created_at", { ascending: false })
       .limit(24),
-    avatarUrl(client, profile.avatar_path, browserUrl),
+    avatarUrl(signReadablePhotos, profile.avatar_path),
   ]);
   const reviewerIds = [...new Set((reviews.data ?? []).map((review) => review.reviewer_id))];
   const reviewers = reviewerIds.length
@@ -180,6 +173,6 @@ export async function fetchPublicProfile(id: string) {
       ...review,
       reviewer_name: nameById.get(review.reviewer_id) ?? "TradeNet member",
     })),
-    listings: await resolveImages(client, listings.data ?? [], browserUrl),
+    listings: await resolveImages(signReadablePhotos, listings.data ?? []),
   };
 }

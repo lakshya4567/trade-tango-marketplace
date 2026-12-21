@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { memberSigner } from "./photo-signer";
 import { LISTING_SELECT, resolveImages } from "./listing-data";
 
 /** A member's live standard listings: the items they can put into an offer or a bid. */
@@ -47,7 +48,7 @@ export async function fetchListingsByIds(ids: string[]) {
   if (ids.length === 0) return [];
   const { data, error } = await supabase.from("listings").select(LISTING_SELECT).in("id", ids);
   if (error) throw new Error(error.message);
-  return resolveImages(supabase, data);
+  return resolveImages(memberSigner, data);
 }
 
 export async function fetchOwnListings(ownerId: string) {
@@ -59,7 +60,7 @@ export async function fetchOwnListings(ownerId: string) {
     .order("created_at", { ascending: false })
     .limit(200);
   if (error) throw new Error(error.message);
-  return resolveImages(supabase, data);
+  return resolveImages(memberSigner, data);
 }
 
 export function useCreditBalance(userId: string | null | undefined) {

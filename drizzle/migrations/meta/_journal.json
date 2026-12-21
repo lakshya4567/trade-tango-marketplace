@@ -36,6 +36,13 @@
       "when": 1797674026212,
       "tag": "0004_complete_platform_stage2",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797863900877,
+      "tag": "0005_bind_photo_reads_and_role_checks",
+      "breakpoints": true
     }
   ]
 }
