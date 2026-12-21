@@ -16,7 +16,7 @@
 - [ ] Online payments and real fee charging (needs a payment provider)
 - [ ] Delivery booking and tracking (needs a logistics provider such as Delhivery)
 - [ ] Phone verification by SMS
-- [ ] Image attachments in messages
+- [x] Image attachments in messages
 - [ ] Live message updates (messages currently refresh every few seconds)
 - [ ] Email notifications
 - [ ] Team members and permissions for business accounts

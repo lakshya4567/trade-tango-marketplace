@@ -115,7 +115,7 @@ function Thread({ conversationId, userId }: { conversationId: string; userId: st
                 {message.attachment_path ? (
                   photoUrl ? (
                     <a href={photoUrl} target="_blank" rel="noreferrer" className="-mx-1.5 mb-1.5 block" aria-label="Open photo in a new tab">
-                      <img src={photoUrl} alt="Photo sent in this conversation" onLoad={scrollToEnd} className="max-h-72 w-auto max-w-full rounded-2xl object-contain" />
+                      <img src={photoUrl} alt="Sent in this conversation" onLoad={scrollToEnd} className="max-h-72 w-auto max-w-full rounded-2xl object-contain" />
                     </a>
                   ) : (
                     <p className="-mx-1.5 mb-1.5 grid h-40 w-56 max-w-full place-items-center rounded-2xl bg-background/20 text-sm">
@@ -136,7 +136,7 @@ function Thread({ conversationId, userId }: { conversationId: string; userId: st
       </div>
       {photo ? (
         <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-t border-border px-4 py-3">
-          <img src={photo.preview} alt="Photo ready to send" className="size-16 shrink-0 rounded-2xl object-cover" />
+          <img src={photo.preview} alt="Ready to send" className="size-16 shrink-0 rounded-2xl object-cover" />
           <p className="min-w-0 truncate text-sm text-muted-foreground">{photo.file.name}</p>
           <Button type="button" variant="ghost" size="icon" aria-label="Remove photo" onClick={clearPhoto} disabled={send.isPending}><X /></Button>
         </div>
