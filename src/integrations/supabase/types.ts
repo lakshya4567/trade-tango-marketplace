@@ -1849,6 +1849,7 @@ export type Database = {
         }
         Returns: string
       }
+      profile_is_visible: { Args: { _id: string }; Returns: boolean }
       release_transaction_listings: {
         Args: { _tx: string }
         Returns: undefined

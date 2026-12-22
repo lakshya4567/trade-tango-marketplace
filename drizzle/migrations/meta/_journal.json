@@ -50,6 +50,13 @@
       "when": 1797864022886,
       "tag": "0006_messages_allow_photo_only",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797927879386,
+      "tag": "0007_admin_self_dealing_and_profile_visibility",
+      "breakpoints": true
     }
   ]
 }
