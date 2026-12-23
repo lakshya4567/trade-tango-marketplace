@@ -8,6 +8,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EmptyState, PageShell, PageTitle } from "@/components/site/bits";
 import { DisputesPanel, ListingsPanel, MembersPanel, ReportsPanel, TradesPanel, VerificationPanel, useAdminAction } from "@/components/admin/panels";
+import { ChainsPanel, DefaultsPanel } from "@/components/admin/chains-defaults";
 import { dateTime } from "@/lib/format";
 import { nameOf, useNames } from "@/lib/my-data";
 
@@ -209,6 +210,8 @@ function AdminPage() {
           <TabsTrigger value="listings">Listings</TabsTrigger>
           <TabsTrigger value="members">Members &amp; credits</TabsTrigger>
           <TabsTrigger value="trades">Trades &amp; auctions</TabsTrigger>
+          <TabsTrigger value="chains">Trade chains</TabsTrigger>
+          <TabsTrigger value="defaults">Auction defaults</TabsTrigger>
           <TabsTrigger value="reports">Reports</TabsTrigger>
           <TabsTrigger value="disputes">Disputes</TabsTrigger>
           <TabsTrigger value="verification">Verification</TabsTrigger>
@@ -219,6 +222,8 @@ function AdminPage() {
         <TabsContent value="listings" className="mt-6"><ListingsPanel /></TabsContent>
         <TabsContent value="members" className="mt-6"><MembersPanel /></TabsContent>
         <TabsContent value="trades" className="mt-6"><TradesPanel /></TabsContent>
+        <TabsContent value="chains" className="mt-6"><ChainsPanel /></TabsContent>
+        <TabsContent value="defaults" className="mt-6"><DefaultsPanel /></TabsContent>
         <TabsContent value="reports" className="mt-6"><ReportsPanel /></TabsContent>
         <TabsContent value="disputes" className="mt-6"><DisputesPanel /></TabsContent>
         <TabsContent value="verification" className="mt-6"><VerificationPanel /></TabsContent>

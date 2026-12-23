@@ -21,6 +21,9 @@
 - [ ] Email notifications
 - [ ] Team members and permissions for business accounts
 - [ ] Automatic closing of auctions when their time runs out (the seller ends them for now)
-- [ ] Trade chains (linked exchanges across several members)
+- [x] Trade chains (linked exchanges across several members)
+- [x] Want list preferences, alerts and match strength
+- [x] Auction default reports, penalties and appeals (recorded, not charged)
+- [ ] Run listing expiry reminders on a schedule (the logic exists, nothing triggers it yet)
 - [ ] Asset-backed loans (Girvi) connector — stays off until lenders and legal terms exist
-- [ ] Make the owner's account an admin once they have signed up
+- [x] Make the owner's account an admin once they have signed up

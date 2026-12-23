@@ -13,6 +13,7 @@ import { nameOf, useNames } from "@/lib/my-data";
 import { settingFlag, settingNumber, settingsQuery } from "@/lib/queries";
 import { tradeFee } from "@/lib/fees";
 import { cn } from "@/lib/utils";
+import { DefaultCaseSection } from "@/components/trade/default-case";
 
 export const Route = createFileRoute("/_authenticated/trade/$id")({
   head: () => ({
@@ -245,6 +246,16 @@ function TradePage() {
             </form>
           )}
         </section>
+      ) : null}
+
+      {trade.bid_id ? (
+        <DefaultCaseSection
+          tradeId={id}
+          userId={userId}
+          sellerId={trade.party_b}
+          bidderId={trade.party_a}
+          canReport={(trade.status === "awaiting_confirmation" || trade.status === "cancelled") && trade.a_confirmed_at === null}
+        />
       ) : null}
 
       <section className="glass mt-5 rounded-3xl p-7">

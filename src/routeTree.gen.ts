@@ -21,8 +21,10 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedSellRouteImport } from './routes/_authenticated/sell'
 import { Route as ListingIdRouteImport } from './routes/listing/$id'
 import { Route as UIdRouteImport } from './routes/u/$id'
+import { Route as AuthenticatedChainIdRouteImport } from './routes/_authenticated/chain.$id'
 import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
 import { Route as AuthenticatedDashboardAuctionsRouteImport } from './routes/_authenticated/dashboard.auctions'
+import { Route as AuthenticatedDashboardChainsRouteImport } from './routes/_authenticated/dashboard.chains'
 import { Route as AuthenticatedDashboardCreditsRouteImport } from './routes/_authenticated/dashboard.credits'
 import { Route as AuthenticatedDashboardDisputesRouteImport } from './routes/_authenticated/dashboard.disputes'
 import { Route as AuthenticatedDashboardListingsRouteImport } from './routes/_authenticated/dashboard.listings'
@@ -95,6 +97,11 @@ const UIdRoute = UIdRouteImport.update({
   path: '/u/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedChainIdRoute = AuthenticatedChainIdRouteImport.update({
+  id: '/chain/$id',
+  path: '/chain/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedDashboardIndexRoute =
   AuthenticatedDashboardIndexRouteImport.update({
     id: '/',
@@ -105,6 +112,12 @@ const AuthenticatedDashboardAuctionsRoute =
   AuthenticatedDashboardAuctionsRouteImport.update({
     id: '/auctions',
     path: '/auctions',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardChainsRoute =
+  AuthenticatedDashboardChainsRouteImport.update({
+    id: '/chains',
+    path: '/chains',
     getParentRoute: () => AuthenticatedDashboardRoute,
   } as any)
 const AuthenticatedDashboardCreditsRoute =
@@ -191,7 +204,9 @@ export interface FileRoutesByFullPath {
   '/sell': typeof AuthenticatedSellRoute
   '/listing/$id': typeof ListingIdRoute
   '/u/$id': typeof UIdRoute
+  '/chain/$id': typeof AuthenticatedChainIdRoute
   '/dashboard/auctions': typeof AuthenticatedDashboardAuctionsRoute
+  '/dashboard/chains': typeof AuthenticatedDashboardChainsRoute
   '/dashboard/credits': typeof AuthenticatedDashboardCreditsRoute
   '/dashboard/disputes': typeof AuthenticatedDashboardDisputesRoute
   '/dashboard/listings': typeof AuthenticatedDashboardListingsRoute
@@ -217,7 +232,9 @@ export interface FileRoutesByTo {
   '/sell': typeof AuthenticatedSellRoute
   '/listing/$id': typeof ListingIdRoute
   '/u/$id': typeof UIdRoute
+  '/chain/$id': typeof AuthenticatedChainIdRoute
   '/dashboard/auctions': typeof AuthenticatedDashboardAuctionsRoute
+  '/dashboard/chains': typeof AuthenticatedDashboardChainsRoute
   '/dashboard/credits': typeof AuthenticatedDashboardCreditsRoute
   '/dashboard/disputes': typeof AuthenticatedDashboardDisputesRoute
   '/dashboard/listings': typeof AuthenticatedDashboardListingsRoute
@@ -246,7 +263,9 @@ export interface FileRoutesById {
   '/_authenticated/sell': typeof AuthenticatedSellRoute
   '/listing/$id': typeof ListingIdRoute
   '/u/$id': typeof UIdRoute
+  '/_authenticated/chain/$id': typeof AuthenticatedChainIdRoute
   '/_authenticated/dashboard/auctions': typeof AuthenticatedDashboardAuctionsRoute
+  '/_authenticated/dashboard/chains': typeof AuthenticatedDashboardChainsRoute
   '/_authenticated/dashboard/credits': typeof AuthenticatedDashboardCreditsRoute
   '/_authenticated/dashboard/disputes': typeof AuthenticatedDashboardDisputesRoute
   '/_authenticated/dashboard/listings': typeof AuthenticatedDashboardListingsRoute
@@ -275,7 +294,9 @@ export interface FileRouteTypes {
     | '/sell'
     | '/listing/$id'
     | '/u/$id'
+    | '/chain/$id'
     | '/dashboard/auctions'
+    | '/dashboard/chains'
     | '/dashboard/credits'
     | '/dashboard/disputes'
     | '/dashboard/listings'
@@ -301,7 +322,9 @@ export interface FileRouteTypes {
     | '/sell'
     | '/listing/$id'
     | '/u/$id'
+    | '/chain/$id'
     | '/dashboard/auctions'
+    | '/dashboard/chains'
     | '/dashboard/credits'
     | '/dashboard/disputes'
     | '/dashboard/listings'
@@ -329,7 +352,9 @@ export interface FileRouteTypes {
     | '/_authenticated/sell'
     | '/listing/$id'
     | '/u/$id'
+    | '/_authenticated/chain/$id'
     | '/_authenticated/dashboard/auctions'
+    | '/_authenticated/dashboard/chains'
     | '/_authenticated/dashboard/credits'
     | '/_authenticated/dashboard/disputes'
     | '/_authenticated/dashboard/listings'
@@ -443,6 +468,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/chain/$id': {
+      id: '/_authenticated/chain/$id'
+      path: '/chain/$id'
+      fullPath: '/chain/$id'
+      preLoaderRoute: typeof AuthenticatedChainIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard/': {
       id: '/_authenticated/dashboard/'
       path: '/'
@@ -455,6 +487,13 @@ declare module '@tanstack/react-router' {
       path: '/auctions'
       fullPath: '/dashboard/auctions'
       preLoaderRoute: typeof AuthenticatedDashboardAuctionsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
+    }
+    '/_authenticated/dashboard/chains': {
+      id: '/_authenticated/dashboard/chains'
+      path: '/chains'
+      fullPath: '/dashboard/chains'
+      preLoaderRoute: typeof AuthenticatedDashboardChainsRouteImport
       parentRoute: typeof AuthenticatedDashboardRoute
     }
     '/_authenticated/dashboard/credits': {
@@ -546,6 +585,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedDashboardRouteChildren {
   AuthenticatedDashboardAuctionsRoute: typeof AuthenticatedDashboardAuctionsRoute
+  AuthenticatedDashboardChainsRoute: typeof AuthenticatedDashboardChainsRoute
   AuthenticatedDashboardCreditsRoute: typeof AuthenticatedDashboardCreditsRoute
   AuthenticatedDashboardDisputesRoute: typeof AuthenticatedDashboardDisputesRoute
   AuthenticatedDashboardListingsRoute: typeof AuthenticatedDashboardListingsRoute
@@ -563,6 +603,7 @@ interface AuthenticatedDashboardRouteChildren {
 const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
   {
     AuthenticatedDashboardAuctionsRoute: AuthenticatedDashboardAuctionsRoute,
+    AuthenticatedDashboardChainsRoute: AuthenticatedDashboardChainsRoute,
     AuthenticatedDashboardCreditsRoute: AuthenticatedDashboardCreditsRoute,
     AuthenticatedDashboardDisputesRoute: AuthenticatedDashboardDisputesRoute,
     AuthenticatedDashboardListingsRoute: AuthenticatedDashboardListingsRoute,
@@ -588,6 +629,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRouteWithChildren
   AuthenticatedSellRoute: typeof AuthenticatedSellRoute
+  AuthenticatedChainIdRoute: typeof AuthenticatedChainIdRoute
   AuthenticatedTradeIdRoute: typeof AuthenticatedTradeIdRoute
 }
 
@@ -595,6 +637,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRouteWithChildren,
   AuthenticatedSellRoute: AuthenticatedSellRoute,
+  AuthenticatedChainIdRoute: AuthenticatedChainIdRoute,
   AuthenticatedTradeIdRoute: AuthenticatedTradeIdRoute,
 }
 
